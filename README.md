@@ -22,9 +22,8 @@
 4. [Frente 3 — Arquitetura e inteligência de decisão](#4-frente-3--arquitetura-e-inteligência-de-decisão)
 5. [Proposta de funcionalidades do painel](#5-proposta-de-funcionalidades-do-painel)
 6. [Papel da análise computacional e da inteligência artificial](#6-papel-da-análise-computacional-e-da-inteligência-artificial)
-7. [Plano para a Sprint 2](#7-plano-para-a-sprint-2)
-8. [Limitações, premissas e próximos passos](#8-limitações-premissas-e-próximos-passos)
-9. [Referências](#9-referências)
+7. [Limitações e premissas da Sprint 1](#7-limitações-e-premissas-da-sprint-1)
+8. [Referências](#8-referências)
 
 ---
 
@@ -478,83 +477,17 @@ Para a primeira versão, a prioridade será construir uma base confiável de dad
 
 ---
 
-## 7. Plano para a Sprint 2
+## 7. Limitações e premissas da Sprint 1
 
-A Sprint 2 deverá transformar a proposta conceitual em uma primeira versão funcional, utilizando inicialmente dados simulados. A implementação poderá evoluir para integrações reais quando houver acesso às fontes de dados e às especificações dos equipamentos.
+Esta documentação apresenta uma proposta conceitual elaborada a partir do enunciado do Challenge Motiva 2026.2. Não foram utilizados dados operacionais reais da Motiva.
 
-### 7.1 Funcionalidades previstas
+Os registros, exemplos numéricos e cenários apresentados são simulados e têm finalidade demonstrativa. Os pesos do índice de saúde, os limites de classificação e as faixas de risco são hipóteses de modelagem propostas para esta pesquisa, não parâmetros oficiais da operação.
 
-1. Cadastro e consulta de equipamentos.
-2. Registro de leituras, alarmes e ocorrências simuladas.
-3. Cálculo automático do índice de saúde.
-4. Classificação dos ativos em normal, atenção ou crítica.
-5. Cálculo da pontuação de risco e geração de recomendações.
-6. Painel com indicadores, filtros e gráficos.
-7. Visualização geográfica dos equipamentos, utilizando coordenadas de demonstração.
-8. Histórico das avaliações e recomendações.
+A disponibilidade efetiva de cada variável depende dos equipamentos, sensores, sistemas de origem e integrações existentes. Da mesma forma, os critérios propostos precisam ser interpretados como referências conceituais, pois sua aplicação operacional depende de validação técnica.
 
-### 7.2 Sequência de implementação
+Assim, o CMA descrito neste documento representa uma proposta de organização, monitoramento e apoio à decisão, e não um diagnóstico real dos ativos rodoviários.
 
-| Etapa | Atividade | Resultado esperado |
-|---|---|---|
-| 1 | Definir o modelo de dados e as regras iniciais | Estrutura das entidades e critérios documentados |
-| 2 | Criar o banco e as migrações | Persistência de ativos, leituras e ocorrências |
-| 3 | Desenvolver a API e o cadastro de ativos | Operações de criação, consulta e atualização |
-| 4 | Implementar dados simulados | Massa de dados para testar cenários |
-| 5 | Implementar os cálculos e as regras | Índice de saúde, classificação e risco |
-| 6 | Desenvolver o painel | Indicadores, gráficos, filtros e mapa |
-| 7 | Testar os cenários e revisar os resultados | Evidências de funcionamento e ajustes nos critérios |
-
-### 7.3 Tecnologias propostas
-
-A escolha abaixo é uma proposta inicial para viabilizar a implementação. Ela poderá ser ajustada conforme as exigências técnicas e a divisão de trabalho da equipe.
-
-| Componente | Tecnologia proposta | Justificativa |
-|---|---|---|
-| Front-end | Next.js com TypeScript | Construção do painel web e organização dos componentes da interface |
-| Back-end | NestJS com TypeScript | Implementação da API, regras de negócio e organização dos módulos |
-| Banco de dados | PostgreSQL | Armazenamento relacional do cadastro e do histórico |
-| Acesso a dados | Prisma ORM | Modelagem e acesso às entidades do banco |
-| Gráficos | Recharts | Apresentação visual dos indicadores e séries temporais |
-| Mapa | Leaflet | Representação geográfica dos ativos |
-| Ambiente local | Docker Compose | Padronização do ambiente de desenvolvimento |
-| Versionamento | Git e GitHub | Controle de versão e colaboração da equipe |
-
-Para a primeira entrega funcional, recomenda-se iniciar com uma aplicação modular, sem distribuir prematuramente o sistema em vários microsserviços. A separação por módulos pode preservar a organização do código e permitir evolução posterior.
-
-### 7.4 Critérios iniciais de validação
-
-A primeira versão deverá ser considerada validada quando:
-
-- For possível cadastrar e consultar equipamentos.
-- Os registros simulados forem armazenados e recuperados corretamente.
-- O índice de saúde for calculado conforme a fórmula documentada.
-- Os limites de classificação produzirem os resultados esperados.
-- A priorização considerar condição e risco, incluindo regras de exceção.
-- O painel apresentar os dados e indicar sua data de atualização.
-- Os principais cenários simulados puderem ser reproduzidos em testes.
-
----
-
-## 8. Limitações, premissas e próximos passos
-
-Esta proposta ainda não utiliza dados operacionais reais da Motiva. Por esse motivo, os indicadores, os pesos, as faixas de classificação e as pontuações de risco devem ser tratados como hipóteses para prototipação.
-
-Antes de utilizar o CMA em uma operação real, será necessário:
-
-- Conhecer os sistemas de origem e os protocolos de comunicação dos equipamentos.
-- Confirmar quais variáveis estão efetivamente disponíveis em cada categoria.
-- Definir regras técnicas com especialistas de manutenção e operação.
-- Calibrar os pesos e limites com dados históricos.
-- Tratar dados ausentes, atrasados, duplicados ou inconsistentes.
-- Validar os resultados das classificações com inspeções e ocorrências reais.
-- Definir os níveis de acesso e os registros de auditoria.
-
-O principal próximo passo é implementar uma prova de conceito com dados simulados, testar os cenários normal, atenção e crítico e revisar os critérios conforme os resultados observados.
-
----
-
-## 9. Referências
+## 8. Referências
 
 - **FIAP / Challenge Motiva 2026.2.** Enunciado do desafio e orientações da Sprint 1, material disponibilizado à equipe.
 - **Python Software Foundation.** Python Tutorial — Control Flow Tools. https://docs.python.org/3/tutorial/controlflow.html
