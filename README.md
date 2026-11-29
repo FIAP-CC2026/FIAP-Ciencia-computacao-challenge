@@ -496,5 +496,3 @@ Assim, o CMA descrito neste documento representa uma proposta de organização, 
 - **Prisma.** Prisma ORM Documentation. https://www.prisma.io/docs
 - **Next.js.** Next.js Documentation. https://nextjs.org/docs
 - **NestJS.** NestJS Documentation. https://docs.nestjs.com/
-
-> **Nota:** os links de documentação técnica são referências de apoio para a implementação. Os exemplos de equipamentos, atributos, pesos, limites, pontuações e cenários deste README representam uma proposta da equipe e devem ser validados antes de qualquer uso operacional.
