@@ -5,11 +5,12 @@
 
 ## Identificação da equipe
 
-- **Equipe:** [PREENCHER NOME DA EQUIPE]
+- **Equipe:** Grupo 25
 - **Integrantes e RMs:**
-  - [NOME DO INTEGRANTE] — RM [NÚMERO]
-  - [NOME DO INTEGRANTE] — RM [NÚMERO]
-  - [ADICIONAR OUTROS INTEGRANTES, SE NECESSÁRIO]
+  - Gabriel Ferreira da Silva — RM574677
+  - José Kauan Medeiros Machado — RM574820
+  - Murilo Ribeiro Falconeri — RM576351
+  - Gustavo Rocha Caxias — RM576609
 - **Repositório GitHub:** https://github.com/FIAP-CC2026/challange
 
 ---
@@ -22,8 +23,9 @@
 4. [Frente 3 — Arquitetura e inteligência de decisão](#4-frente-3--arquitetura-e-inteligência-de-decisão)
 5. [Proposta de funcionalidades do painel](#5-proposta-de-funcionalidades-do-painel)
 6. [Papel da análise computacional e da inteligência artificial](#6-papel-da-análise-computacional-e-da-inteligência-artificial)
-7. [Limitações e premissas da Sprint 1](#7-limitações-e-premissas-da-sprint-1)
-8. [Referências](#8-referências)
+7. [Plano da Sprint 2](#7-plano-da-sprint-2)
+8. [Limitações e premissas da Sprint 1](#8-limitações-e-premissas-da-sprint-1)
+9. [Referências](#9-referências)
 
 ---
 
@@ -477,7 +479,39 @@ Para a primeira versão, a prioridade será construir uma base confiável de dad
 
 ---
 
-## 7. Limitações e premissas da Sprint 1
+## 7. Plano da Sprint 2
+
+A Sprint 2 terá como objetivo transformar a proposta documental do CMA em um protótipo funcional, utilizando dados simulados coerentes com a operação de ativos rodoviários.
+
+### Funcionalidades previstas
+
+- Cadastro e consulta de equipamentos, incluindo tipo, localização, criticidade e estado operacional.
+- Registro de alarmes, inspeções e ocorrências simuladas.
+- Cálculo do índice de saúde do ativo.
+- Classificação em condição normal, atenção ou crítica.
+- Priorização de manutenção conforme condição, risco e criticidade operacional.
+- Exibição de um painel inicial com indicadores, ranking de ativos e histórico de ocorrências.
+- Visualização da evolução do índice de saúde para identificar tendência de degradação.
+
+### Sequência de implementação
+
+1. Definir a estrutura dos dados simulados e o cadastro dos ativos.
+2. Implementar regras de validação e atualização dos registros.
+3. Implementar o cálculo do índice de saúde e a classificação da condição.
+4. Implementar as regras de risco e recomendação de manutenção.
+5. Criar a visualização inicial dos indicadores e dos ativos prioritários.
+6. Testar cenários normal, atenção e crítico e registrar os resultados.
+
+### Tecnologias previstas
+
+- Python para regras, cálculos e processamento dos dados.
+- Estruturas de dados nativas, como listas e dicionários, na primeira versão.
+- CSV ou JSON para os dados simulados.
+- Interface web ou aplicativo como evolução posterior, após validar as regras e os indicadores.
+
+---
+
+## 8. Limitações e premissas da Sprint 1
 
 Esta documentação apresenta uma proposta conceitual elaborada a partir do enunciado do Challenge Motiva 2026.2. Não foram utilizados dados operacionais reais da Motiva.
 
@@ -487,7 +521,7 @@ A disponibilidade efetiva de cada variável depende dos equipamentos, sensores, 
 
 Assim, o CMA descrito neste documento representa uma proposta de organização, monitoramento e apoio à decisão, e não um diagnóstico real dos ativos rodoviários.
 
-## 8. Referências
+## 9. Referências
 
 - **FIAP / Challenge Motiva 2026.2.** Enunciado do desafio e orientações da Sprint 1, material disponibilizado à equipe.
 - **Python Software Foundation.** Python Tutorial — Control Flow Tools. https://docs.python.org/3/tutorial/controlflow.html
