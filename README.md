@@ -113,6 +113,46 @@ Nesta versão, foi selecionada a análise de equipamentos porque ela permite rel
 
 A análise de CFTV, PMV, SAT, SCA e Callbox demonstra que não existe um único indicador técnico adequado a todos os equipamentos. O CMA deverá combinar indicadores comuns — como disponibilidade e quantidade de ocorrências — com sinais específicos de cada categoria.
 
+### 2.5 Fontes consultadas e evidências por equipamento
+
+Para sustentar a análise da opção A com documentos verificáveis, foram consultados documentos técnicos de órgãos reguladores e de referência. A tabela reproduz apenas o que cada fonte afirma. Os documentos da ARTESP são metodologias de fiscalização de rodovias paulistas e foram usados como referência técnica, não como especificação da Motiva.
+
+| Equipamento | O que a fonte descreve | Dados, falhas e verificações citados | Fonte |
+|---|---|---|---|
+| CFTV | Sistema de monitoramento por câmeras, cujas imagens são transmitidas ao CCO. A ANTT acompanha em tempo real imagens e dados de operação das rodovias federais concedidas | Equipamento inoperante quando não transmite imagens ao CCO ou não tem registro de gravação; defeitos de imagem (chuviscos, tela suja, câmera travada, falha de zoom, pouca definição); períodos de inoperância (início e fim); alertas da análise inteligente de vídeo | [1], [5] |
+| PMV | Painéis fixos ligados permanentemente veiculando mensagens; painéis móveis posicionados conforme a necessidade (obras, congestionamentos); mensagens de advertência, orientação ou institucionais | Inoperante quando está offline para o CCO; LEDs apagados ou queimados; baixa luminosidade; nitidez; teste manual de troca de mensagem; duração máxima de 15 minutos por mensagem | [2] |
+| Callbox | Caixas de chamada ao longo da rodovia para comunicação por voz entre o usuário e o CCO | Vistoria mensal de pelo menos 50% dos equipamentos de cada lote; causas de falha: sem sinal, não conecta, CCO não ouve, ruído, áudio baixo, ausência de totem ou de componentes; conservação (limpeza, pichação, ferrugem, fixação) | [3] |
+| SAT | Sensor Automático de Tráfego, que conta e classifica veículos por faixa e registra a velocidade | Verificação do estado ativo do equipamento; comparação com contagem manual: volume dentro do erro admissível do fabricante ou 7%; velocidade média com diferença de até 7 km/h (até 100 km/h) ou 7% (acima) | [4] |
+| SCA (estação meteorológica) | Estação fixa de sensores ambientais, parte de um sistema que apoia decisões de manutenção da via em condições adversas | Sensores de vento, visibilidade, umidade, precipitação e temperatura, além de superfície do pavimento e nível de água | [6], [7] |
+
+Observações sobre o uso das fontes:
+
+- **Sigla SAT.** A ARTESP define SAT como "Sensor Automático de Tráfego", enquanto o enunciado do Challenge usa "sistemas de análise de tráfego". A função de contagem e classificação é compatível, mas a sigla é expandida de modo diferente.
+- **SCA.** As fontes da FHWA são norte-americanas e tratam de estações de sensores ambientais em rodovias. Foram usadas para os tipos de sensor, não para regras brasileiras.
+- **Variáveis não confirmadas.** Os documentos da ARTESP não tratam de temperatura interna, de alimentação elétrica nem de diagnóstico interno de módulos. Essas variáveis, quando citadas nas tabelas das seções 2.1 e 2.2, são hipóteses de monitoramento que dependem do fabricante e da integração disponível.
+
+**Manutenção e gestão de ativos.** Azevedo et al. [8] descrevem a manutenção preditiva como a que usa dados de sensores para acompanhar a deterioração do equipamento, a preventiva como a executada em intervalos programados e a corretiva como a que atua após a falha, programada ou não, e citam a norma NBR 5462 como referência. A norma ISO 55000 [9] define vocabulário e princípios para a gestão de ativos ao longo de todo o ciclo de vida, o que sustenta tratar os equipamentos como ativos com cadastro e histórico, como proposto na Frente 2.
+
+### 2.5 Fontes consultadas e evidências por equipamento
+
+Para sustentar a análise da opção A com documentos verificáveis, foram consultados documentos técnicos de órgãos reguladores e de referência. A tabela reproduz apenas o que cada fonte afirma. Os documentos da ARTESP são metodologias de fiscalização de rodovias paulistas e foram usados como referência técnica, não como especificação da Motiva.
+
+| Equipamento | O que a fonte descreve | Dados, falhas e verificações citados | Fonte |
+|---|---|---|---|
+| CFTV | Sistema de monitoramento por câmeras, cujas imagens são transmitidas ao CCO. A ANTT acompanha em tempo real imagens e dados de operação das rodovias federais concedidas | Equipamento inoperante quando não transmite imagens ao CCO ou não tem registro de gravação; defeitos de imagem (chuviscos, tela suja, câmera travada, falha de zoom, pouca definição); períodos de inoperância (início e fim); alertas da análise inteligente de vídeo | [1], [5] |
+| PMV | Painéis fixos ligados permanentemente veiculando mensagens; painéis móveis posicionados conforme a necessidade (obras, congestionamentos); mensagens de advertência, orientação ou institucionais | Inoperante quando está offline para o CCO; LEDs apagados ou queimados; baixa luminosidade; nitidez; teste manual de troca de mensagem; duração máxima de 15 minutos por mensagem | [2] |
+| Callbox | Caixas de chamada ao longo da rodovia para comunicação por voz entre o usuário e o CCO | Vistoria mensal de pelo menos 50% dos equipamentos de cada lote; causas de falha: sem sinal, não conecta, CCO não ouve, ruído, áudio baixo, ausência de totem ou de componentes; conservação (limpeza, pichação, ferrugem, fixação) | [3] |
+| SAT | Sensor Automático de Tráfego, que conta e classifica veículos por faixa e registra a velocidade | Verificação do estado ativo do equipamento; comparação com contagem manual: volume dentro do erro admissível do fabricante ou 7%; velocidade média com diferença de até 7 km/h (até 100 km/h) ou 7% (acima) | [4] |
+| SCA (estação meteorológica) | Estação fixa de sensores ambientais, parte de um sistema que apoia decisões de manutenção da via em condições adversas | Sensores de vento, visibilidade, umidade, precipitação e temperatura, além de superfície do pavimento e nível de água | [6], [7] |
+
+Observações sobre o uso das fontes:
+
+- **Sigla SAT.** A ARTESP define SAT como "Sensor Automático de Tráfego", enquanto o enunciado do Challenge usa "sistemas de análise de tráfego". A função de contagem e classificação é compatível, mas a sigla é expandida de modo diferente.
+- **SCA.** As fontes da FHWA são norte-americanas e tratam de estações de sensores ambientais em rodovias. Foram usadas para os tipos de sensor, não para regras brasileiras.
+- **Variáveis não confirmadas.** Os documentos da ARTESP não tratam de temperatura interna, de alimentação elétrica nem de diagnóstico interno de módulos. Essas variáveis, quando citadas nas tabelas das seções 2.1 e 2.2, são hipóteses de monitoramento que dependem do fabricante e da integração disponível.
+
+**Manutenção e gestão de ativos.** Azevedo et al. [8] descrevem a manutenção preditiva como a que usa dados de sensores para acompanhar a deterioração do equipamento, a preventiva como a executada em intervalos programados e a corretiva como a que atua após a falha, programada ou não, e citam a norma NBR 5462 como referência. A norma ISO 55000 [9] define vocabulário e princípios para a gestão de ativos ao longo de todo o ciclo de vida, o que sustenta tratar os equipamentos como ativos com cadastro e histórico, como proposto na Frente 2.
+
 **Conclusão da Frente 1:** monitorar apenas a quantidade de alarmes é insuficiente. A solução deve considerar duração, recorrência, tendência, confiabilidade da informação e impacto operacional.
 
 ---
@@ -423,6 +463,89 @@ Cada classificação ou recomendação deverá registrar, sempre que possível:
 
 Esse histórico permite compreender por que um equipamento foi priorizado em determinado momento e comparar a recomendação com o resultado de inspeções e manutenções posteriores.
 
+### 4.7 Rede de ativos como grafo: BFS, DFS, conectividade e validações
+
+As tabelas de cadastro e de eventos mostram a condição de cada equipamento, mas não mostram como os equipamentos se relacionam. Na operação, vários ativos dependem de um mesmo caminho de comunicação até o Centro de Controle Operacional (CCO). Se um nó dessa rede falha, outros ativos podem ficar sem comunicação mesmo estando em bom estado. Para representar essa dependência, a rede é modelada como um **grafo**: cada **nó** é um ativo (ou o CCO) e cada **aresta** é um enlace de comunicação entre dois nós. A topologia usada abaixo é simulada, e a real dependerá da infraestrutura da Motiva.
+
+#### 4.7.1 Representação
+
+O grafo é guardado como uma **lista de adjacência**, um dicionário em que cada chave é o identificador de um ativo e o valor é a lista de seus vizinhos. A escolha mantém o acesso direto por identificador, como no cadastro. O grafo é não direcionado e sem pesos: o enlace vale nos dois sentidos, e a distância é medida em saltos. Os ativos ATV-0001, ATV-0002 e ATV-0003 são os mesmos dos exemplos das seções 3.3 e 3.6.2.
+
+| Nó | Tipo | Km |
+|---|---|---:|
+| CCO | Centro de controle | — |
+| ATV-0001 | CFTV | 42,5 |
+| ATV-0006 | CFTV | 43,0 |
+| ATV-0004 | Callbox | 44,0 |
+| ATV-0007 | Callbox | 45,5 |
+| ATV-0002 | PMV | 46,0 |
+| ATV-0005 | SAT | 48,0 |
+| ATV-0003 | SCA | 50,0 |
+
+Enlaces simulados: CCO–ATV-0001, ATV-0001–ATV-0004, ATV-0004–ATV-0002, ATV-0002–ATV-0005, ATV-0005–ATV-0003, CCO–ATV-0006, ATV-0006–ATV-0007 e ATV-0007–ATV-0002. A rede forma um anel (CCO, ATV-0001, ATV-0004, ATV-0002, ATV-0007, ATV-0006 e de volta ao CCO) e uma cauda (ATV-0005 e ATV-0003 ligados apenas ao ATV-0002).
+
+```mermaid
+flowchart LR
+    CCO --- A1["ATV-0001 CFTV"]
+    A1 --- A4["ATV-0004 Callbox"]
+    A4 --- A2["ATV-0002 PMV"]
+    A2 --- A5["ATV-0005 SAT"]
+    A5 --- A3["ATV-0003 SCA"]
+    CCO --- A6["ATV-0006 CFTV"]
+    A6 --- A7["ATV-0007 Callbox"]
+    A7 --- A2
+```
+
+#### 4.7.2 Busca em largura (BFS)
+
+A BFS visita primeiro todos os vizinhos diretos do nó de origem, depois os vizinhos dos vizinhos, e assim por diante. Ela usa uma **fila** (primeiro a entrar, primeiro a sair): o nó que entra primeiro na fila é o primeiro a ter os vizinhos visitados. Por isso o nível de cada nó é o menor número de saltos até a origem.
+
+Considerando os enlaces na ordem em que foram listados, a ordem de visita a partir do CCO é CCO, ATV-0001, ATV-0006, ATV-0004, ATV-0007, ATV-0002, ATV-0005, ATV-0003, com estes níveis:
+
+| Nível (saltos) | Nós |
+|---:|---|
+| 0 | CCO |
+| 1 | ATV-0001, ATV-0006 |
+| 2 | ATV-0004, ATV-0007 |
+| 3 | ATV-0002 |
+| 4 | ATV-0005 |
+| 5 | ATV-0003 |
+
+Uso no CMA: encontrar o equipamento de um certo tipo mais próximo de um ponto. O Callbox mais próximo do SCA (ATV-0003) é o ATV-0004, a 3 saltos, e o mais próximo do CFTV ATV-0001 é o mesmo ATV-0004, a 1 salto. Como a medida é em saltos de rede e não em quilômetros, uma versão futura poderia ponderar as arestas pela distância.
+
+#### 4.7.3 Busca em profundidade (DFS)
+
+A DFS segue um caminho até o fim antes de voltar e tentar outro. Ela usa uma **pilha** (último a entrar, primeiro a sair). Considerando a mesma ordem dos enlaces, a ordem a partir do CCO é CCO, ATV-0001, ATV-0004, ATV-0002, ATV-0005, ATV-0003, ATV-0007, ATV-0006. A DFS percorre toda a cadeia a jusante de um ativo antes de passar às ramificações vizinhas, o que é útil para listar tudo que depende de um nó (propagação de uma falha). A BFS e a DFS têm custo proporcional ao número de nós mais arestas, e neste exemplo isso significa 8 nós e 8 enlaces.
+
+#### 4.7.4 Conectividade e pontos únicos de falha
+
+Um **componente conexo** é um conjunto de nós que se alcançam entre si por algum caminho. A rede saudável tem um único componente, ou seja, todo ativo alcança o CCO. Para simular uma falha, o nó defeituoso é removido e os componentes são recalculados.
+
+| Falha simulada | Componentes após a falha | Ativos sem comunicação com o CCO |
+|---|---|---|
+| ATV-0004 (Callbox) | 1 | nenhum, pois o anel oferece caminho alternativo |
+| ATV-0002 (PMV) | 2: {CCO, ATV-0001, ATV-0006, ATV-0004, ATV-0007} e {ATV-0005, ATV-0003} | ATV-0005 e ATV-0003 |
+
+O ATV-0002 é um ponto único de falha: sua indisponibilidade isola dois outros ativos. Isso reforça a regra da seção 4.3, em que o impacto operacional (I) de um ativo não depende só da sua função, mas também de **quantos ativos dependem dele para se comunicar**. A análise de conectividade fornece esse número de forma objetiva.
+
+#### 4.7.5 Validações
+
+Antes de calcular qualquer indicador, o CMA valida os dados da rede. As regras são:
+
+| Regra | Mensagem |
+|---|---|
+| Enlace aponta para ativo que não existe no cadastro | `enlace A-B: ativo inexistente` |
+| Enlace liga um ativo a ele mesmo | `enlace A-A: laço em si mesmo` |
+| Mesmo enlace cadastrado duas vezes | `enlace A-B: repetido` |
+| Ativo sem nenhum enlace | `ATV-xxxx: ativo sem nenhum enlace` |
+| Ativo que não alcança o CCO (BFS a partir do CCO) | `ATV-xxxx: não alcança o CCO` |
+
+Aplicadas aos dados simulados acima, as regras devem devolver uma lista de erros vazia. Se forem inseridos erros de propósito (um ATV-0008 sem enlaces, um enlace para ATV-0009, que não existe, um laço em ATV-0001 e um enlace repetido), a validação deve apontar exatamente quatro mensagens, uma para cada erro. Dois ativos ligados entre si, mas não ao CCO, devem ser apontados como "não alcança o CCO".
+
+#### 4.7.6 Limitações
+
+A topologia é simulada e o grafo não representa a rede real da Motiva. O modelo trata os enlaces como todos iguais, sem capacidade ou latência. A falha de um nó é binária (funciona ou não funciona), enquanto na prática existem degradações parciais. Na Sprint 2, o grafo será implementado em Python com dicionários e listas, como as demais estruturas previstas.
+
 **Conclusão da Frente 3:** a arquitetura deve transformar dados em recomendações explicáveis. O painel não deve apresentar somente uma classificação final; deve permitir consultar os indicadores, os eventos e as regras que contribuíram para aquele resultado.
 
 ---
@@ -530,3 +653,15 @@ Assim, o CMA descrito neste documento representa uma proposta de organização, 
 - **Prisma.** Prisma ORM Documentation. https://www.prisma.io/docs
 - **Next.js.** Next.js Documentation. https://nextjs.org/docs
 - **NestJS.** NestJS Documentation. https://docs.nestjs.com/
+
+### Fontes técnicas (seções 2.5 e 4.7)
+
+1. ARTESP/SUROD. *Metodologia de Fiscalização das Câmeras do Circuito Fechado de Televisão* (ET-SUROD-GEFOR-S-EQP-CFTV, Rev. 0). https://dadosabertos.artesp.sp.gov.br/dataset/f9f9c624-5466-44a4-afac-79c9fe13032b/resource/10398f1e-965c-41a9-9034-4ac47798c2ab/download/et-surod-gefor-s-eqp-cftv.pdf. Acesso em: 1 dez. 2026.
+2. ARTESP/SUROD. *Metodologia de Fiscalização dos Painéis de Mensagem Variável* (ET-SUROD-GEFOR-S-EQP-PMV, Rev. 00, vigência a partir de 16/02/2026). https://dadosabertos.artesp.sp.gov.br/dataset/f9f9c624-5466-44a4-afac-79c9fe13032b/resource/568bd409-e7aa-4092-83d8-03acd7c8bb90/download/et-surod-gefor-s-eqp-pmv.pdf. Acesso em: 1 dez. 2026.
+3. ARTESP/SUROD. *Metodologia de Vistoria do Sistema de Comunicação com o Usuário via Call Box* (ET-SUROD-GEFOR-S-OPE-EQP-CALLBOX, Rev. 0, vigência a partir de 16/02/2026). https://dadosabertos.artesp.sp.gov.br/dataset/f9f9c624-5466-44a4-afac-79c9fe13032b/resource/b59e842a-cf00-4446-8071-6ae626c5c721/download/et-surod-gefor-s-ope-eqp-callbox.pdf. Acesso em: 1 dez. 2026.
+4. ARTESP/SUROD. *Metodologia para Fiscalização dos Parâmetros de Tráfego* (ET-SUROD-GEFOR-S-TRA-SAT, Rev. 0, vigência a partir de 16/02/2026). https://dadosabertos.artesp.sp.gov.br/dataset/f9f9c624-5466-44a4-afac-79c9fe13032b/resource/01bc6044-0365-4f77-aa79-028a9f4fecb8/download/et-surod-gefor-s-tra-sat.pdf. Acesso em: 1 dez. 2026.
+5. ANTT. *Centro Nacional de Supervisão Operacional (CNSO)*. https://www.gov.br/antt/pt-br/assuntos/centro-nacional-de-supervisao-operacional-cnso. Acesso em: 1 dez. 2026.
+6. FHWA. *Road Weather Management Program: Road Weather Information System (RWIS)*, informativo técnico. https://ops.fhwa.dot.gov/Weather/resources/publications/tech_briefs/rwis.htm. s.d. Acesso em: 1 dez. 2026.
+7. FHWA. *Road Weather Management Program: Environmental Sensor Stations*. https://ops.fhwa.dot.gov/weather/mitigating_impacts/interactive_ess.htm. s.d. Acesso em: 1 dez. 2026.
+8. AZEVEDO, T. C. et al. *Engenharia de Manutenção: uma revisão de indicadores de manutenção e suas inter-relações*. https://repositorio.usp.br/bitstreams/d55dd33b-4a74-494d-b1cd-3963507e059c. Acesso em: 1 dez. 2026.
+9. ISO. *ISO 55000:2024 — Asset management — Vocabulary, overview and principles*. https://committee.iso.org/sites/tc251/home/projects/published/iso-55000.html. Acesso em: 1 dez. 2026.
