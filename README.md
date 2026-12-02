@@ -11,7 +11,7 @@
   - José Kauan Medeiros Machado — RM574820
   - Murilo Ribeiro Falconeri — RM576351
   - Gustavo Rocha Caxias — RM576609
-- **Repositório GitHub:** https://github.com/FIAP-CC2026/challange
+- **Repositório GitHub:** https://github.com/FIAP-CC2026/FIAP-Ciencia-computacao-challenge
 
 ---
 
@@ -159,165 +159,348 @@ Observações sobre o uso das fontes:
 
 ## 3. Frente 2 — Base técnica e organização dos dados
 
-### 3.1 Cadastro e histórico dos ativos
+Construímos a Frente 2 sobre um cenário fixo: um **trecho de serra fictício da Via Dutra (BR-116)** com três equipamentos monitorados. Para esse trecho, definimos o cadastro e o histórico dos ativos, o modelo de dados, as consultas e um **índice de saúde de 0 a 100**, testado em Python.
 
-Para permitir consultas e análises, cada equipamento deverá possuir uma identificação única e um conjunto padronizado de atributos.
+| Equipamento | Índice de saúde | Faixa |
+|---|---:|:---:|
+| 📷 `RSP-CFTV-0231` — câmera, km 228 | **82,80** | 🟢 Normal |
+| 🪧 `RSP-PMV-0044` — painel de mensagens, km 221 | **68,25** | 🟡 Atenção |
+| 📡 `RSP-SAT-0117` — sensor de tráfego, km 232 | **40,75** | 🔴 Crítico |
 
-| Grupo | Atributos propostos | Finalidade |
-|---|---|---|
-| Identificação | ID, código patrimonial, nome e tipo | Identificar unicamente o ativo |
-| Localização | Rodovia, trecho, km, sentido, latitude e longitude | Localizar o equipamento e relacioná-lo ao contexto operacional |
-| Características | Fabricante, modelo, número de série e data de instalação | Apoiar consultas técnicas e manutenção |
-| Operação | Estado atual, data da última comunicação e disponibilidade | Acompanhar o funcionamento |
-| Criticidade | Nível de criticidade e justificativa | Representar a importância operacional |
-| Histórico | Alarmes, inspeções, manutenções e intervenções | Permitir análise temporal |
-| Indicadores | Índice de saúde, risco calculado e data de cálculo | Registrar os resultados da análise |
+### 3.1 O trecho que usamos como referência
 
-Além do cadastro principal, recomenda-se separar os eventos e as intervenções em registros próprios. Isso evita que o cadastro do equipamento seja sobrescrito a cada nova ocorrência e permite manter um histórico cronológico.
+Para não trabalhar com dados soltos, escolhemos um cenário fixo e construímos toda a Frente 2 em cima dele. O cenário é um **trecho de serra fictício da BR-116 (Via Dutra)**, rodovia operada pela Motiva por meio da concessionária RioSP. A serra foi escolhida por reunir as condições que mais exigem dos equipamentos: curvas, neblina frequente, tráfego pesado de caminhões e poucas alternativas de rota quando algo dá errado.
 
-### 3.2 Estrutura lógica proposta
+> [!NOTE]
+> Os equipamentos, quilômetros e medições deste capítulo são simulados pela equipe. A única coisa real é o contexto: o tipo de rodovia, o tipo de equipamento e as metas de disponibilidade, que tiramos de um contrato de concessão federal da ANTT.
 
-A estrutura inicial pode ser organizada nas seguintes entidades:
+No trecho simulado, trabalhamos com três equipamentos que aparecem ao longo de todo o capítulo:
 
-- **Ativo:** cadastro e características do equipamento.
-- **Leitura:** medições coletadas ao longo do tempo.
-- **Alarme:** evento emitido pelo equipamento ou sistema integrado.
-- **Inspeção:** avaliação realizada por uma equipe ou procedimento técnico.
-- **Manutenção:** intervenção executada ou programada.
-- **Avaliação de saúde:** resultado do cálculo do índice de saúde em determinado instante.
-- **Recomendação:** decisão sugerida pelo CMA, com os critérios que levaram à recomendação.
+| Código | Equipamento | Localização | Por que ele importa |
+|---|---|---|---|
+| RSP-CFTV-0231 | Câmera de monitoramento | km 228, sentido Rio, início da descida | É a primeira imagem que o CCO tem de um acidente na serra |
+| RSP-PMV-0044 | Painel de mensagens variáveis | km 221, sentido Rio, antes da serra | Avisa sobre neblina e lentidão antes de o motorista entrar no trecho |
+| RSP-SAT-0117 | Sensor de análise de tráfego | km 232, pista central | Mostra a formação de fila na subida, comum em horários de pico de caminhões |
 
-Relacionamentos principais:
+O código segue um padrão que criamos: sigla da concessionária, tipo do equipamento e número sequencial. Bastam alguns caracteres para saber de onde o equipamento é e o que ele faz, sem consultar outra tabela.
 
-- Um ativo pode possuir várias leituras.
-- Um ativo pode possuir vários alarmes.
-- Um ativo pode possuir várias inspeções e manutenções.
-- Um ativo pode possuir várias avaliações de saúde ao longo do tempo.
-- Uma avaliação pode originar uma ou mais recomendações.
+---
 
-### 3.3 Exemplo de registro simulado
+### 3.2 O que guardar sobre cada equipamento
+
+Separamos as informações em dois blocos. O primeiro é a "ficha" do equipamento, que quase não muda. O segundo é tudo o que acontece com ele ao longo do tempo. A ideia de manter um inventário bem estruturado como base da gestão aparece também no guia da FHWA sobre gestão de ativos de ITS (2020), que trata o inventário como o primeiro passo para definir metas e acompanhar o desempenho.
+
+A ficha de cada equipamento tem:
+
+- código, código patrimonial, tipo, fabricante, modelo e número de série;
+- rodovia, km, sentido, latitude e longitude;
+- data de instalação e vida útil esperada;
+- identificador de rede, para ligar os dados recebidos ao equipamento certo;
+- criticidade, de 1 a 4, com uma frase justificando o nível.
+Já o histórico fica em tabelas próprias: medições, ocorrências (alarmes, com hora de início e de fim), vistorias de campo e intervenções de manutenção. Cada registro aponta para o código do equipamento e nunca é apagado. Quando a câmera do km 228 fica fora do ar das 2h14 às 2h51, isso vira uma linha nova; a ficha da câmera continua igual.
+
+Sobre a criticidade, a regra que usamos é perguntar o que acontece se o equipamento parar. Se quase nada muda, é nível 1. Se o CCO perde visão ou informação, mas tem alternativa, é nível 2. Se a segurança do usuário ou uma meta do contrato é afetada, é nível 3. O nível 4 vale para equipamentos em trechos críticos como o da serra. Por isso a câmera e o painel do nosso cenário são nível 4, e o sensor de tráfego, que tem outro sensor 3 km adiante, ficou no nível 3.
+
+---
+
+### 3.3 Como os dados se ligam
+
+O modelo tem sete tabelas. O desenho abaixo mostra como elas se relacionam:
+
+<details>
+<summary><b>🗂️ Ver diagrama entidade-relacionamento</b></summary>
+
+```mermaid
+erDiagram
+    EQUIPAMENTO ||--o{ MEDICAO : "gera"
+    EQUIPAMENTO ||--o{ OCORRENCIA : "registra"
+    EQUIPAMENTO ||--o{ VISTORIA : "passa por"
+    EQUIPAMENTO ||--o{ INTERVENCAO : "recebe"
+    EQUIPAMENTO ||--o{ DIAGNOSTICO : "tem"
+    DIAGNOSTICO ||--o{ RECOMENDACAO : "produz"
+    RECOMENDACAO |o--o| INTERVENCAO : "vira"
+
+    EQUIPAMENTO {
+        string codigo PK
+        string tipo
+        string rodovia
+        float km
+        string sentido
+        float latitude
+        float longitude
+        date instalado_em
+        int criticidade
+        string situacao
+    }
+    MEDICAO {
+        int id PK
+        string codigo_equip FK
+        datetime momento
+        string grandeza
+        float valor
+        string unidade
+    }
+    OCORRENCIA {
+        int id PK
+        string codigo_equip FK
+        datetime inicio
+        datetime fim
+        string descricao
+        string gravidade
+    }
+    VISTORIA {
+        int id PK
+        string codigo_equip FK
+        date data
+        int conceito
+        string anotacoes
+    }
+    INTERVENCAO {
+        int id PK
+        string codigo_equip FK
+        date data
+        string modalidade
+        string servico
+    }
+    DIAGNOSTICO {
+        int id PK
+        string codigo_equip FK
+        datetime calculado_em
+        float nota_d
+        float nota_a
+        float nota_i
+        float nota_t
+        float indice
+        string faixa
+    }
+    RECOMENDACAO {
+        int id PK
+        int diagnostico_id FK
+        string acao
+        string motivo
+    }
+```
+
+</details>
+
+Vale explicar duas escolhas. A primeira é a ligação entre recomendação e intervenção: com ela dá para conferir, depois, se o que o CMA sugeriu foi feito e se resolveu. A segunda é guardar no diagnóstico as quatro notas parciais, e não só o índice. Se o gestor quiser saber por que o painel do km 221 está em atenção, a tabela mostra qual nota puxou o resultado para baixo.
+
+Usamos um banco relacional porque os dados têm uma estrutura fixa e muitas ligações de "um para muitos". As chaves estrangeiras impedem que uma ocorrência seja registrada para um código que não existe.
+
+---
+
+### 3.4 Um registro de exemplo
+
+É assim que a câmera do km 228 apareceria numa consulta ao sistema (dados simulados):
+
+<details>
+<summary><b>🧾 Ver registro em JSON</b></summary>
 
 ```json
 {
-  "id": "ATV-0001",
-  "type": "CFTV",
-  "location": {
-    "highway": "SP-000",
-    "kilometer": 42.5,
-    "direction": "Norte"
+  "codigo": "RSP-CFTV-0231",
+  "tipo": "CFTV",
+  "local": {
+    "rodovia": "BR-116",
+    "km": 228.0,
+    "sentido": "Rio de Janeiro",
+    "latitude": -22.7012,
+    "longitude": -43.8731
   },
-  "operationalStatus": "OPERATIONAL",
-  "criticality": 4,
-  "lastCommunication": "2026-11-29T18:30:00-03:00",
-  "metrics": {
-    "availabilityPercentage": 96.5,
-    "communicationFailures7d": 8,
-    "totalDowntimeMinutes7d": 42
+  "criticidade": 4,
+  "situacao": "operando",
+  "ultimoContato": "2026-11-30T05:58:00-03:00",
+  "ultimos30dias": {
+    "disponibilidade": 98.62,
+    "metaContrato": 99.0,
+    "ocorrencias": { "leves": 3, "moderadas": 1, "graves": 1 }
   },
-  "healthIndex": 82.85,
-  "healthStatus": "NORMAL"
+  "diagnostico": {
+    "calculadoEm": "2026-11-30T06:00:00-03:00",
+    "notas": { "D": 98.0, "A": 68.0, "I": 75.0, "T": 85.0 },
+    "indice": 82.8,
+    "faixa": "normal"
+  }
 }
 ```
 
-O exemplo é fictício e serve apenas para demonstrar uma possível representação dos dados. Em uma implementação real, as medições deverão possuir data e hora, origem, unidade de medida e informação de qualidade, sempre que aplicável.
+</details>
 
-### 3.4 Organização, consulta e atualização
+---
 
-A proposta é utilizar um banco de dados relacional para armazenar o cadastro e o histórico dos ativos, permitindo relacionar equipamentos, eventos, inspeções e manutenções.
+### 3.5 Consultas e atualização
 
-As consultas poderão utilizar filtros por:
+As perguntas que o gestor faz ao sistema definem as consultas. As mais comuns, na nossa avaliação, são: quais equipamentos do trecho estão piores, quais estão com a vistoria vencida e quantos de cada tipo estão em cada faixa. A segunda consulta, por exemplo, ficaria assim:
 
-- Identificador ou tipo de equipamento.
-- Rodovia, trecho, quilômetro ou sentido.
-- Estado operacional e classificação de saúde.
-- Nível de criticidade.
-- Período de ocorrência.
-- Faixa do índice de saúde.
+```sql
+-- Equipamentos de criticidade 3 ou 4 sem vistoria nos últimos 90 dias
+SELECT e.codigo, e.tipo, e.km, MAX(v.data) AS ultima_vistoria
+FROM equipamento e
+LEFT JOIN vistoria v ON v.codigo_equip = e.codigo
+WHERE e.criticidade >= 3
+GROUP BY e.codigo, e.tipo, e.km
+HAVING MAX(v.data) IS NULL
+    OR MAX(v.data) < CURRENT_DATE - INTERVAL '90 days'
+ORDER BY ultima_vistoria NULLS FIRST;
+```
 
-Os resultados também poderão ser ordenados por índice de saúde crescente, criticidade ou data da última ocorrência. Essa ordenação ajuda a apresentar primeiro os equipamentos que exigem maior atenção, de acordo com o critério selecionado.
+O `LEFT JOIN` é proposital: um equipamento que nunca passou por vistoria também precisa aparecer na lista, e no topo dela.
 
-### 3.5 Aplicação de algoritmos e estruturas de programação
+Na atualização, seguimos uma regra: a ficha só é alterada quando o equipamento muda (foi trocado, mudou de situação, ganhou nova criticidade). Tudo o que é medição, ocorrência ou diagnóstico é inserido como registro novo. Assim o histórico fica completo, e conseguimos, por exemplo, refazer o cálculo de um mês passado para conferir uma decisão.
 
-O processamento dos dados pode utilizar conceitos fundamentais de programação:
+---
 
-| Conceito | Aplicação no CMA |
-|---|---|
-| Variáveis e tipos | Armazenar disponibilidade, duração de interrupções, criticidade e índices |
-| Estruturas condicionais | Classificar o equipamento conforme os limites definidos |
-| Repetições | Percorrer os ativos e processar seus registros |
-| Funções | Separar cálculos de disponibilidade, saúde, risco e priorização |
-| Busca | Localizar equipamentos por ID, tipo ou localização |
-| Ordenação | Exibir ativos por criticidade, risco ou índice de saúde |
-| Estruturas de dados | Organizar coleções de ativos, leituras, alarmes e recomendações |
+### 3.6 Onde entram os algoritmos
 
-A separação das regras em funções permite testar cada cálculo individualmente e facilita alterações futuras nos critérios.
+Escrevemos o cálculo do índice em Python para testar o modelo com os três equipamentos do trecho. Cada fator ganhou sua própria função, com as regras explicadas na seção 3.7. Usamos estruturas condicionais para as faixas e para os limites de cada nota, laços para percorrer os equipamentos e um dicionário indexado pelo código para guardar os dados.
 
-### 3.6 Aprofundamento escolhido — Opção C: modelagem matemática do índice de saúde
+O dicionário foi escolhido para a busca: encontrar um equipamento pelo código leva, em média, tempo constante (O(1)), independentemente de quantos equipamentos existam. Se os dados estivessem numa lista sem ordem, seria preciso olhar um por um (O(n)). Com a lista ordenada, a busca binária resolveria em O(log n), cerca de 13 comparações para 5.000 equipamentos. Para montar a fila de atenção, usamos `sorted`, que ordena em O(n log n).
 
-O índice de saúde tem como objetivo resumir a condição observada do equipamento em uma escala de 0 a 100. Quanto maior o índice, melhor a condição estimada.
+<details>
+<summary><b>🐍 Ver código em Python</b></summary>
 
-Propõe-se inicialmente um modelo baseado em quatro fatores normalizados:
+```python
+equipamentos = {
+    "RSP-CFTV-0231": {"meta": 99, "disp": 98.62, "ocorr": (3, 1, 1), "conceito": 4, "inclinacao": -1.5, "crit": 4},
+    "RSP-PMV-0044":  {"meta": 97, "disp": 96.15, "ocorr": (8, 4, 0), "conceito": 3, "inclinacao": -5.0, "crit": 4},
+    "RSP-SAT-0117":  {"meta": 97, "disp": 88.50, "ocorr": (0, 5, 1), "conceito": 2, "inclinacao": -7.0, "crit": 3},
+}
 
-- **D — Disponibilidade:** percentual de tempo em que o equipamento esteve disponível.
-- **A — Alarmes:** pontuação normalizada que representa a frequência e a gravidade dos alarmes. Uma pontuação maior representa uma condição mais favorável.
-- **I — Inspeções:** avaliação técnica mais recente, convertida para uma escala de 0 a 100.
-- **T — Tendência:** pontuação que representa a evolução recente dos indicadores de condição. Uma pontuação maior representa estabilidade ou melhora.
+def limitar(valor):
+    return max(0.0, min(100.0, valor))
 
-A fórmula proposta é:
+def nota_disponibilidade(disp, meta, piso=80):
+    return limitar(100 * (disp - piso) / (meta - piso))
 
-\[
-IH = 0{,}35D + 0{,}25A + 0{,}25I + 0{,}15T
-\]
+def nota_ocorrencias(leves, moderadas, graves):
+    pontos = leves * 1 + moderadas * 3 + graves * 10
+    return limitar(100 - 2 * pontos)
 
-Em que:
+def nota_vistoria(conceito):
+    return (conceito - 1) * 25
 
-\[
-0 \leq D,A,I,T \leq 100
-\]
+def nota_tendencia(inclinacao):
+    return 100.0 if inclinacao >= 0 else limitar(100 + 10 * inclinacao)
 
-Os pesos são uma hipótese inicial de modelagem, não valores definidos pela Motiva. A disponibilidade recebeu maior peso por representar diretamente o tempo de funcionamento; alarmes e inspeções representam evidências complementares; a tendência permite considerar a evolução da condição.
+def faixa(indice):
+    if indice >= 80:
+        return "normal"
+    if indice >= 50:
+        return "atenção"
+    return "crítico"
 
-#### 3.6.1 Normalização dos fatores
+for codigo, e in equipamentos.items():
+    d = nota_disponibilidade(e["disp"], e["meta"])
+    a = nota_ocorrencias(*e["ocorr"])
+    i = nota_vistoria(e["conceito"])
+    t = nota_tendencia(e["inclinacao"])
+    e["indice"] = round(0.35 * d + 0.25 * a + 0.25 * i + 0.15 * t, 2)
 
-- **Disponibilidade:** utilizar o percentual observado no período analisado.
-- **Alarmes:** transformar frequência e severidade em uma pontuação, na qual maior quantidade ou gravidade de eventos reduz a nota.
-- **Inspeções:** converter a avaliação técnica para uma escala de 0 a 100, conforme critérios definidos por especialistas.
-- **Tendência:** atribuir uma pontuação maior quando os indicadores permanecem estáveis e menor quando apresentam degradação.
+ordem = sorted(equipamentos, key=lambda c: (equipamentos[c]["indice"], -equipamentos[c]["crit"]))
+for codigo in ordem:
+    print(f"{codigo:15} {equipamentos[codigo]['indice']:6.2f}  {faixa(equipamentos[codigo]['indice'])}")
+```
 
-É importante evitar a interpretação de que mais alarmes sempre significam pior condição. Os alarmes devem ser classificados por severidade, recorrência e contexto, evitando que eventos informativos tenham o mesmo peso de falhas relevantes.
+</details>
 
-Caso uma variável necessária não esteja disponível, o sistema não deverá tratá-la automaticamente como zero. A ausência deverá ser identificada como dado faltante e tratada por uma regra explícita, como sinalizar avaliação incompleta ou recalcular os pesos disponíveis mediante critério previamente definido.
+Resultado:
 
-#### 3.6.2 Exemplos simulados de cálculo
+```text
+RSP-SAT-0117     40.75  crítico
+RSP-PMV-0044     68.25  atenção
+RSP-CFTV-0231    82.80  normal
+```
 
-| Equipamento | D | A | I | T | Índice de saúde |
-|---|---:|---:|---:|---:|---:|
-| CFTV — ATV-0001 | 96 | 80 | 75 | 70 | 82,85 |
-| PMV — ATV-0002 | 90 | 60 | 65 | 55 | 71,00 |
-| SCA — ATV-0003 | 70 | 45 | 50 | 40 | 54,25 |
+---
 
-Exemplo do cálculo do CFTV:
+### 3.7 Aprofundamento escolhido — Opção C: o índice de saúde
 
-\[
-IH = (0{,}35 \times 96) + (0{,}25 \times 80) +
-(0{,}25 \times 75) + (0{,}15 \times 70)
-\]
+#### Ideia geral
 
-\[
-IH = 33{,}6 + 20 + 18{,}75 + 10{,}5 = 82{,}85
-\]
+O índice de saúde resume num número de 0 a 100 a condição de cada equipamento. Ele é a média ponderada de quatro notas, todas na mesma escala:
 
-A classificação inicial proposta é:
+```math
+IH = 0{,}35\,D + 0{,}25\,A + 0{,}25\,I + 0{,}15\,T
+```
 
-| Índice de saúde | Classificação | Interpretação |
-|---|---|---|
-| 80 a 100 | Normal | Condição geral satisfatória, mantendo o monitoramento |
-| 50 a 79,99 | Atenção | Existem sinais que justificam acompanhamento ou inspeção |
-| 0 a 49,99 | Crítica | Condição desfavorável, exigindo avaliação prioritária |
+D vem da disponibilidade, A das ocorrências (alarmes), I da última vistoria de campo e T da tendência das últimas semanas. Os pesos são uma proposta nossa. A disponibilidade pesa mais porque é o que o usuário sente e o que a ANTT cobra. A tendência pesa menos, mas é a única nota que olha para a frente: as outras três descrevem como o equipamento está, e a tendência mostra para onde ele vai. Essa combinação de parâmetros de condição com uma referência de normalidade segue a linha da ISO 17359, que trata de programas de monitoramento de condição.
 
-Esses intervalos são parâmetros iniciais para simulação. Eles deverão ser validados por categoria de equipamento, pois um mesmo valor pode representar condições diferentes em ativos com tecnologias e funções distintas.
+#### Como cada nota é calculada
 
-**Conclusão da Frente 2:** a organização histórica dos dados é tão importante quanto o cálculo do indicador. Sem registros confiáveis e comparáveis ao longo do tempo, o índice pode transmitir uma percepção incorreta da condição do equipamento.
+**Disponibilidade.** Nossa primeira ideia foi usar o percentual direto, mas isso não funcionou. Uma câmera com 96% de disponibilidade tiraria 96, nota de equipamento saudável, embora esteja abaixo dos 99% que o contrato da BR-040/GO/MG exige para CFTV. Passamos então a medir a distância até a meta do contrato, com um piso de 80% abaixo do qual a nota é zero:
+
+```math
+D = 100 \times \frac{\text{disponibilidade} - 80}{\text{meta} - 80}
+```
+
+O resultado é limitado entre 0 e 100. As metas usadas foram as do PER daquele contrato: 99% para câmeras e 97% para painéis e sensores de tráfego. A disponibilidade é calculada como horas em funcionamento divididas pelas horas previstas, conceito da NBR 5462 e forma de apuração da ANTT.
+
+**Ocorrências.** Cada alarme do mês soma pontos pela gravidade: 1 se é leve, 3 se é moderado e 10 se é grave. A nota é 100 menos o dobro dos pontos, sem passar de zero:
+
+```math
+A = 100 - 2 \times (\text{leves} + 3 \times \text{moderadas} + 10 \times \text{graves})
+```
+
+Com essa conta, um alarme grave pesa como dez leves. Avisos puramente informativos não contam, e repetições do mesmo problema em poucos minutos entram como uma única ocorrência.
+
+**Vistoria.** O técnico dá um conceito de 1 (risco de falha) a 5 (ótimo), e a nota é (conceito − 1) × 25. Conceito 4 vale 75, conceito 2 vale 25.
+
+**Tendência.** Aplicamos regressão linear simples sobre a nota de disponibilidade das últimas seis semanas. A inclinação da reta diz quantos pontos o equipamento perde (ou ganha) por semana. Se não está caindo, a nota é 100. Se está, cada ponto de queda semanal desconta 10:
+
+```math
+T = 100 + 10\,b \quad \text{se } b < 0, \qquad T = 100 \quad \text{se } b \geq 0
+```
+
+**Quando falta um dado.** Zerar a nota que falta seria injusto com o equipamento, já que o problema pode estar na coleta e não nele. Se faltar uma nota, recalculamos o índice com as outras três, mantendo a proporção entre os pesos, e marcamos o diagnóstico como incompleto. Se faltarem duas ou mais, o índice não é calculado e o sistema recomenda verificar a comunicação do equipamento.
+
+#### Aplicando no trecho da serra
+
+Os dados brutos dos três equipamentos, referentes aos últimos 30 dias:
+
+| Código | Disponibilidade (meta) | Ocorrências leves / moderadas / graves | Vistoria | Inclinação |
+|---|---|---|---|---:|
+| RSP-CFTV-0231 | 98,62% (99%) | 3 / 1 / 1 | Conceito 4 | −1,5 |
+| RSP-PMV-0044 | 96,15% (97%) | 8 / 4 / 0 | Conceito 3 | −5,0 |
+| RSP-SAT-0117 | 88,50% (97%) | 0 / 5 / 1 | Conceito 2 | −7,0 |
+
+E as notas resultantes:
+
+| Código | D | A | I | T | Índice | Faixa |
+|---|---:|---:|---:|---:|---:|---|
+| RSP-CFTV-0231 | 98,0 | 68 | 75 | 85 | 82,80 | Normal |
+| RSP-PMV-0044 | 95,0 | 60 | 50 | 50 | 68,25 | Atenção |
+| RSP-SAT-0117 | 50,0 | 50 | 25 | 30 | 40,75 | Crítico |
+
+A conta completa do painel, que é o caso mais interessante:
+
+```math
+D = 100 \times \frac{96{,}15 - 80}{97 - 80} = 95 \qquad A = 100 - 2 \times (8 + 12) = 60 \qquad I = 50 \qquad T = 100 - 50 = 50
+```
+
+```math
+IH = 0{,}35 \times 95 + 0{,}25 \times 60 + 0{,}25 \times 50 + 0{,}15 \times 50 = 33{,}25 + 15 + 12{,}5 + 7{,}5 = 68{,}25
+```
+
+As faixas que usamos são: 80 ou mais é normal; de 50 a 79,99 é atenção; abaixo de 50 é crítico. Esses valores ainda precisam ser validados por tipo de equipamento.
+
+#### O que os resultados mostram
+
+Os três casos mostram coisas diferentes sobre o modelo.
+
+A câmera teve um alarme grave no mês e mesmo assim ficou como normal. Olhando os dados, isso faz sentido: foi um evento isolado, a disponibilidade está quase na meta e a queda semanal é pequena. Mas, por estar em trecho de criticidade 4, ela não deve ser esquecida. Essa combinação de índice com criticidade é tratada na Frente 3.
+
+> [!IMPORTANT]
+> O painel é o exemplo que melhor justifica a manutenção preditiva. A disponibilidade está boa (nota 95) e, se olhássemos só para ela, nada seria feito. As outras notas mostram outra coisa: alarmes moderados frequentes, uma vistoria regular e uma queda de 5 pontos por semana. O índice de 68,25 coloca o painel em atenção antes de ele falhar, e um painel que falha na entrada da serra num dia de neblina é exatamente o que queremos evitar.
+
+O sensor de tráfego está ruim em todos os fatores e cai bastante a cada semana. É o primeiro da fila.
+
+#### Testando o modelo sem a tendência
+
+Para entender o peso da tendência, recalculamos o painel como se ela estivesse faltando, usando a regra de dado faltante (pesos redistribuídos em 0,412 para D e 0,294 para A e I). O índice sobe de 68,25 para 71,47. O painel continua em atenção, mas mais perto da faixa normal, e com mais algumas semanas de dados razoáveis poderia passar despercebido. O teste confirma que a tendência, mesmo com peso pequeno, é o fator que antecipa o problema.
+
+#### Conclusão da Frente 2
+
+Montar o cenário da serra deixou claro para a equipe que o índice depende tanto da qualidade do histórico quanto da fórmula. Sem o horário de início e de fim das ocorrências, não haveria disponibilidade confiável. Sem as medições semanais, não haveria tendência. E sem guardar as notas parciais, ninguém conseguiria explicar por que o painel do km 221 ficou em atenção mesmo funcionando bem.
 
 ---
 
@@ -338,20 +521,42 @@ A arquitetura proposta separa a entrada de dados, o armazenamento, o processamen
 
 ### 4.2 Fluxo de informações
 
+![Arquitetura do CMA](docs/arquitetura_cma.png)
+
+*Figura 1. Arquitetura do CMA em três camadas: entrada de dados, inteligência e decisão.*
+
+<details>
+<summary>Código do diagrama (Mermaid)</summary>
+
 ```mermaid
-flowchart TD
-    A["Equipamentos e sistemas externos"] --> B["Aquisição e integração"]
-    B --> C["Validação e padronização"]
-    C --> D["Armazenamento histórico"]
-    D --> E["Processamento dos indicadores"]
-    E --> F["Índice de saúde e análise de tendência"]
-    F --> G["Regras de risco e priorização"]
-    G --> H["Recomendações de manutenção"]
-    H --> I["Painel operacional"]
-    I --> J["Análise e decisão do gestor"]
-    J --> K["Registro de inspeções e intervenções"]
-    K --> D
+flowchart TB
+    subgraph S1["1. Entrada de dados"]
+        direction LR
+        A["Equipamentos<br/>CFTV, PMV, SAT,<br/>SCA e Callbox"] --> B["Aquisição e<br/>integração"] --> C["Validação e<br/>padronização"] --> D[("Armazenamento<br/>histórico")]
+    end
+    subgraph S2["2. Inteligência"]
+        direction LR
+        E["Processamento<br/>dos indicadores"] --> F["Índice de saúde<br/>e tendência"] --> G["Risco e<br/>priorização"] --> H["Recomendação<br/>de manutenção"]
+    end
+    subgraph S3["3. Decisão"]
+        direction LR
+        I["Painel<br/>operacional"] --> J["Decisão<br/>do gestor"] --> K["Registro de inspeções<br/>e intervenções<br/>(volta para o histórico)"]
+    end
+    S1 --> S2
+    S2 --> S3
+
+    classDef dado fill:#e8f1fb,stroke:#2b6cb0,color:#1a202c
+    classDef ia fill:#fff4e0,stroke:#c05621,color:#1a202c
+    classDef gestao fill:#e9f7ef,stroke:#2f855a,color:#1a202c
+    class A,B,C,D dado
+    class E,F,G,H ia
+    class I,J,K gestao
+    style S1 fill:#f7fafc,stroke:#cbd5e0
+    style S2 fill:#f7fafc,stroke:#cbd5e0
+    style S3 fill:#f7fafc,stroke:#cbd5e0
 ```
+
+</details>
 
 O fluxo representa uma visão lógica. A forma de integração com os equipamentos dependerá das interfaces e dos sistemas disponibilizados para o projeto.
 
@@ -422,7 +627,7 @@ As regras devem considerar o tipo de equipamento. Por exemplo, a ausência de co
 **Cenário 3 — Callbox indisponível**
 
 - Índice de saúde: 42.
-- Criticidade operacional: 5.
+- Criticidade operacional: 4.
 - Falha de comunicação identificada em teste.
 - Recomendação: priorizar avaliação e atendimento, devido à função operacional do equipamento.
 
@@ -665,3 +870,36 @@ Assim, o CMA descrito neste documento representa uma proposta de organização, 
 7. FHWA. *Road Weather Management Program: Environmental Sensor Stations*. https://ops.fhwa.dot.gov/weather/mitigating_impacts/interactive_ess.htm. s.d. Acesso em: 1 dez. 2026.
 8. AZEVEDO, T. C. et al. *Engenharia de Manutenção: uma revisão de indicadores de manutenção e suas inter-relações*. https://repositorio.usp.br/bitstreams/d55dd33b-4a74-494d-b1cd-3963507e059c. Acesso em: 1 dez. 2026.
 9. ISO. *ISO 55000:2024 — Asset management — Vocabulary, overview and principles*. https://committee.iso.org/sites/tc251/home/projects/published/iso-55000.html. Acesso em: 1 dez. 2026.
+AGÊNCIA DE TRANSPORTE DO ESTADO DE SÃO PAULO (ARTESP). *Especificação Técnica – Procedimentos de Fiscalização da Operacionalidade de Equipamentos*. São Paulo: ARTESP, [s.d.]. Disponível em: https://dadosabertos.artesp.sp.gov.br/dataset/f9f9c624-5466-44a4-afac-79c9fe13032b/resource/0f3170bf-d238-4180-9166-c71410993b75/download/et-surod-gefor-fis-eqp.pdf. Acesso em: 30 nov. 2026.
+
+AGÊNCIA DE TRANSPORTE DO ESTADO DE SÃO PAULO (ARTESP). *Especificação Técnica – Sistema de Comunicação com o Usuário*. São Paulo: ARTESP, [s.d.]. Disponível em: https://dadosabertos.artesp.sp.gov.br/dataset/f9f9c624-5466-44a4-afac-79c9fe13032b/resource/de03f08f-a3f4-4363-bcef-7612c43a7b8b/download/et-surod-gefor-c-ope-rsc-sf.pdf. Acesso em: 30 nov. 2026.
+
+AGÊNCIA NACIONAL DE TRANSPORTES TERRESTRES (ANTT). *Programa de Exploração da Rodovia (PER) – Volume I: Concessão BR-040/GO/MG – Rota dos Cristais*. Brasília: ANTT, [s.d.]. Seção 3.4.12 – Disponibilidade de Equipamentos e Sistemas. Disponível em: https://www.gov.br/antt/pt-br/assuntos/rodovias/novos-projetos-em-rodovias/br-040-go-mg-rota-dos-cristais/arquivos-para-download/edital-e-anexos/programa-de-exploracao-da-rodovia-volume-i. Acesso em: 30 nov. 2026.
+
+ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS (ABNT). *NBR 5462: Confiabilidade e mantenabilidade*. Rio de Janeiro: ABNT, 1994.
+
+CORMEN, Thomas H. et al. *Algoritmos: teoria e prática*. 3. ed. Rio de Janeiro: Elsevier, 2012.
+
+ELMASRI, Ramez; NAVATHE, Shamkant B. *Sistemas de banco de dados*. 6. ed. São Paulo: Pearson Addison Wesley, 2011.
+
+FEDERAL HIGHWAY ADMINISTRATION (FHWA). *Applying Transportation Asset Management to Intelligent Transportation Systems Assets: A Primer*. Report FHWA-HOP-20-047. Washington, DC: U.S. Department of Transportation, 2020. Disponível em: https://ops.fhwa.dot.gov/publications/fhwahop20047/chap3.htm. Acesso em: 30 nov. 2026.
+
+FEDERAL HIGHWAY ADMINISTRATION (FHWA). *Guidelines for Transportation Management Systems Maintenance Concept and Plans – Appendix B: Maintenance Procedures for ITS Devices*. Washington, DC: U.S. Department of Transportation, [s.d.]. Disponível em: https://ops.fhwa.dot.gov/docs/tmsmaintcptandplans/appendix-b.htm. Acesso em: 30 nov. 2026.
+
+FIAP; MOTIVA. *Challenge 2026.2 – Motiva: enunciado e orientações da Sprint 1*. São Paulo: FIAP, 2026. Material disponibilizado aos alunos.
+
+INTERNATIONAL ORGANIZATION FOR STANDARDIZATION (ISO). *ISO 17359:2018: Condition monitoring and diagnostics of machines — General guidelines*. Genebra: ISO, 2018. Disponível em: https://www.iso.org/standard/71194.html. Acesso em: 30 nov. 2026.
+
+KARDEC, Alan; NASCIF, Júlio. *Manutenção: função estratégica*. 3. ed. Rio de Janeiro: Qualitymark, 2009.
+
+MERMAID. *Flowcharts: Mermaid documentation*. [S.l.], [s.d.]. Disponível em: https://mermaid.js.org/syntax/flowchart.html. Acesso em: 30 nov. 2026.
+
+MONTGOMERY, Douglas C.; PECK, Elizabeth A.; VINING, G. Geoffrey. *Introduction to linear regression analysis*. 5. ed. Hoboken: Wiley, 2012.
+
+POSTGRESQL GLOBAL DEVELOPMENT GROUP. *PostgreSQL documentation*. [S.l.], [s.d.]. Disponível em: https://www.postgresql.org/docs/. Acesso em: 30 nov. 2026.
+
+PRISMA. *Prisma ORM documentation*. [S.l.], [s.d.]. Disponível em: https://www.prisma.io/docs. Acesso em: 30 nov. 2026.
+
+PYTHON SOFTWARE FOUNDATION. *Python tutorial: control flow tools*. Documentação do Python 3. Disponível em: https://docs.python.org/3/tutorial/controlflow.html. Acesso em: 30 nov. 2026.
+
+PYTHON SOFTWARE FOUNDATION. *Sorting techniques*. Documentação do Python 3. Disponível em: https://docs.python.org/3/howto/sorting.html. Acesso em: 30 nov. 2026.
