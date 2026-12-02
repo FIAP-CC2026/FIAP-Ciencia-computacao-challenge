@@ -475,20 +475,42 @@ A arquitetura proposta separa a entrada de dados, o armazenamento, o processamen
 
 ### 4.2 Fluxo de informações
 
+![Arquitetura do CMA](docs/arquitetura_cma.png)
+
+*Figura 1. Arquitetura do CMA em três camadas: entrada de dados, inteligência e decisão.*
+
+<details>
+<summary>Código do diagrama (Mermaid)</summary>
+
 ```mermaid
-flowchart TD
-    A["Equipamentos e sistemas externos"] --> B["Aquisição e integração"]
-    B --> C["Validação e padronização"]
-    C --> D["Armazenamento histórico"]
-    D --> E["Processamento dos indicadores"]
-    E --> F["Índice de saúde e análise de tendência"]
-    F --> G["Regras de risco e priorização"]
-    G --> H["Recomendações de manutenção"]
-    H --> I["Painel operacional"]
-    I --> J["Análise e decisão do gestor"]
-    J --> K["Registro de inspeções e intervenções"]
-    K --> D
+flowchart TB
+    subgraph S1["1. Entrada de dados"]
+        direction LR
+        A["Equipamentos<br/>CFTV, PMV, SAT,<br/>SCA e Callbox"] --> B["Aquisição e<br/>integração"] --> C["Validação e<br/>padronização"] --> D[("Armazenamento<br/>histórico")]
+    end
+    subgraph S2["2. Inteligência"]
+        direction LR
+        E["Processamento<br/>dos indicadores"] --> F["Índice de saúde<br/>e tendência"] --> G["Risco e<br/>priorização"] --> H["Recomendação<br/>de manutenção"]
+    end
+    subgraph S3["3. Decisão"]
+        direction LR
+        I["Painel<br/>operacional"] --> J["Decisão<br/>do gestor"] --> K["Registro de inspeções<br/>e intervenções<br/>(volta para o histórico)"]
+    end
+    S1 --> S2
+    S2 --> S3
+
+    classDef dado fill:#e8f1fb,stroke:#2b6cb0,color:#1a202c
+    classDef ia fill:#fff4e0,stroke:#c05621,color:#1a202c
+    classDef gestao fill:#e9f7ef,stroke:#2f855a,color:#1a202c
+    class A,B,C,D dado
+    class E,F,G,H ia
+    class I,J,K gestao
+    style S1 fill:#f7fafc,stroke:#cbd5e0
+    style S2 fill:#f7fafc,stroke:#cbd5e0
+    style S3 fill:#f7fafc,stroke:#cbd5e0
 ```
+
+</details>
 
 O fluxo representa uma visão lógica. A forma de integração com os equipamentos dependerá das interfaces e dos sistemas disponibilizados para o projeto.
 
